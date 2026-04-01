@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Credit AI Validation</title>
+    <!-- Modern Font Option -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🌿</span>
+                <h2>Carbon AI</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard">
+                    <span class="icon">📊</span> 
+                    Dashboard
+                </li>
+                <li data-target="marketplace">
+                    <span class="icon">🛒</span> 
+                    Marketplace
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <!-- Header -->
+            <header>
+                <h1>Welcome, Carbon Auditor</h1>
+                <p>AI-Powered Carbon Credit Claim Validation System</p>
+            </header>
+
+            <!-- Sections -->
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="page-section active">
+                <div class="card form-container">
+                    <h3>Submit Operational Data</h3>
+                    <p>Enter the company measurements below to evaluate the carbon claims.</p>
+                    <form id="predictionForm" class="grid-form">
+                        
+                        <div class="input-group">
+                            <label>Sector</label>
+                            <select name="Sector" required>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="Agriculture">Agriculture</option>
+                                <option value="Energy">Energy</option>
+                                <option value="Transport">Transport</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Total Energy Consumed (kWh)</label>
+                            <input type="number" step="any" name="Total_Energy_Consumption_kWh" required placeholder="Ex: 53751.61">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Renewable Energy (kWh)</label>
+                            <input type="number" step="any" name="Renewable_Energy_Consumption_kWh" required placeholder="Ex: 12766.80">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Non-Renewable Energy (kWh)</label>
+                            <input type="number" step="any" name="NonRenewable_Energy_Consumption_kWh" required placeholder="Ex: 40984.81">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Production Output Units</label>
+                            <input type="number" step="any" name="Production_Output_Units" required placeholder="Ex: 3008.90">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Raw Material Usage (kg)</label>
+                            <input type="number" step="any" name="Raw_Material_Usage_kg" required placeholder="Ex: 51334.48">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Transport Distance (km)</label>
+                            <input type="number" step="any" name="Supply_Chain_Transport_km" required placeholder="Ex: 3814.12">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Transport Mode</label>
+                            <select name="Supply_Chain_Transport_Mode" required>
+                                <option value="Truck">Truck</option>
+                                <option value="Rail">Rail</option>
+                                <option value="Ship">Ship</option>
+                                <option value="Air">Air</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Process Efficiency (%)</label>
+                            <input type="number" step="any" name="Process_Efficiency_Percent" required placeholder="Ex: 81.07" max="100">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Carbon Reduction Strategy</label>
+                            <select name="Carbon_Reduction_Strategy" required>
+                                <option value="Process Reengineering">Process Reengineering</option>
+                                <option value="Efficiency Upgrade">Efficiency Upgrade</option>
+                                <option value="Carbon Tax Compliance">Carbon Tax Compliance</option>
+                                <option value="Renewable Adoption">Renewable Adoption</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Industry Sub-Sector</label>
+                            <select name="Industry_Sectors" required>
+                                <option value="Steel Manufacturing">Steel Manufacturing</option>
+                                <option value="Cement Production">Cement Production</option>
+                                <option value="Automotive Industry">Automotive Industry</option>
+                                <option value="Logistics">Logistics</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group highlight">
+                            <label>Claimed Emissions (Target tCO2e)</label>
+                            <input type="number" step="any" name="Claimed_Carbon_Emission" required placeholder="Ex: 12.55">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="submitBtn">
+                                <span>Validate Claim</span>
+                                <div class="spinner hidden" id="loadingSpinner"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Result Area -->
+                <div class="card result-container hidden" id="resultCard">
+                    <h3>Validation Result</h3>
+                    <div class="result-details">
+                        <div class="metric">
+                            <small>Predicted Emissions</small>
+                            <h2 id="resPredicted">0.0</h2>
+                            <span>tCO2e</span>
+                        </div>
+                        <div class="metric">
+                            <small>Claimed Emissions</small>
+                            <h2 id="resClaimed">0.0</h2>
+                            <span>tCO2e</span>
+                        </div>
+                        <div class="metric">
+                            <small>Difference Margin</small>
+                            <h2 id="resDiff">0%</h2>
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="status-banner" id="statusBanner">
+                        <h2>Pending...</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marketplace Section -->
+            <section id="marketplace" class="page-section hidden">
+                <div class="card">
+                    <h3>Verified Carbon Credits Marketplace</h3>
+                    <p>Only validated companies are shown here.</p>
+                    
+                    <div class="marketplace-grid" id="marketGrid">
+                        <!-- Items injected by JS -->
+                        <div class="empty-state">
+                            <p>No verified credits available yet.</p>
+                            <small>Submit a validated claim to populate.</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
