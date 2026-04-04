@@ -148,10 +148,28 @@
                             <span>tCO2e</span>
                         </div>
                         <div class="metric">
-                            <small>Difference Margin</small>
+                            <small>Difference</small>
                             <h2 id="resDiff">0%</h2>
-                            <span></span>
+                            <span>Margin</span>
                         </div>
+                        <div class="metric">
+                            <small>Confidence Score</small>
+                            <h2 id="resConf">0/100</h2>
+                            <span>AI Certainty</span>
+                        </div>
+                        <div class="metric">
+                            <small>Risk Level</small>
+                            <h2 id="resRisk">Unknown</h2>
+                            <span>Classification</span>
+                        </div>
+                        <div class="metric" id="anomalyMetric">
+                            <small>Anomaly Status</small>
+                            <h2 id="resAnomaly">Normal</h2>
+                            <span>Isolation Forest & One-Class SVM</span>
+                        </div>
+                    </div>
+                    <div class="explanation-box" id="explanationBox">
+                        <p id="resExplanation">Loading explanation...</p>
                     </div>
                     <div class="status-banner" id="statusBanner">
                         <h2>Pending...</h2>

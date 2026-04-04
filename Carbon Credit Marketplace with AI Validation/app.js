@@ -92,34 +92,29 @@ function renderResult(result, formData) {
     resClaimed.textContent = result.claimed_emission.toFixed(2);
     resDiff.textContent = result.difference_percentage.toFixed(2) + '%';
 
-    // Inject New Metrics if they don't exist yet
-    const detailsContainer = document.querySelector('.result-details');
-    
-    let confEl = document.getElementById('resConf');
-    if (!confEl) {
-        const confMetric = document.createElement('div');
-        confMetric.className = 'metric';
-        confMetric.innerHTML = `<small>Confidence Score</small>
-                                <h2 id="resConf">0/100</h2>
-                                <span>AI Certainty</span>`;
-        detailsContainer.appendChild(confMetric);
-        confEl = document.getElementById('resConf');
-    }
-    
-    let riskEl = document.getElementById('resRisk');
-    if (!riskEl) {
-        const riskMetric = document.createElement('div');
-        riskMetric.className = 'metric';
-        riskMetric.innerHTML = `<small>Risk Level</small>
-                                <h2 id="resRisk">Unknown</h2>
-                                <span>Classification</span>`;
-        detailsContainer.appendChild(riskMetric);
-        riskEl = document.getElementById('resRisk');
-    }
+    const confEl = document.getElementById('resConf');
+    const riskEl = document.getElementById('resRisk');
+    const anomalyEl = document.getElementById('resAnomaly');
+    const anomalyMetric = document.getElementById('anomalyMetric');
+    const explanationText = document.getElementById('resExplanation');
 
     // Update new metric values
     confEl.textContent = result.confidence_score.toFixed(2) + '/100';
     riskEl.textContent = result.risk_level;
+
+    // Anomaly styling
+    if (result.anomaly_flag) {
+        anomalyEl.textContent = result.anomaly_details_text;
+        anomalyEl.style.color = (result.anomaly_details_text === "Flagged by Both") ? '#FF5F6D' : '#f1c40f'; // Red if both, yellow if 1
+        anomalyMetric.style.borderColor = (result.anomaly_details_text === "Flagged by Both") ? 'rgba(255, 95, 109, 0.4)' : 'rgba(241, 196, 15, 0.4)';
+    } else {
+        anomalyEl.textContent = result.anomaly_details_text;
+        anomalyEl.style.color = '#38ef7d'; // Green
+        anomalyMetric.style.borderColor = 'rgba(56, 239, 125, 0.4)';
+    }
+
+    // Explanation
+    explanationText.textContent = result.explanation || "Analysis complete based on operational metrics.";
 
     // Reset styles
     statusBanner.className = 'status-banner';

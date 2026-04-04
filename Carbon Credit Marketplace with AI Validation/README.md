@@ -1,30 +1,93 @@
 # 🌿 Carbon Credit Marketplace with AI Validation
 
-An industry-ready, AI-powered system designed to audit and validate corporate carbon emission claims. By leveraging multiple Machine Learning regression models, this application predicts expected carbon emissions based on operational data and dynamically flags potentially fraudulent claims using smart AI thresholding.
+![Python](https://img.shields.io/badge/Python-3.9+-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
+![Machine Learning](https://img.shields.io/badge/ML-Scikit--Learn-orange)
+![Status](https://img.shields.io/badge/Status-Production--Ready-brightgreen)
 
-This project is built to demonstrate a production-ready approach to AI fraud detection for presentation and enterprise evaluation.
+An industry-ready, AI-powered system designed to **audit and validate corporate carbon emission claims**.  
+This application leverages Machine Learning models to **predict expected emissions** and intelligently **detect fraudulent claims using dynamic AI validation**.
+
+🚀 Built for **enterprise-level evaluation, MCA final year project presentation, and real-world AI fraud detection use cases**.
+
+---
+
+## 📌 Table of Contents
+
+- [✨ Key Features](#-key-features)
+- [🛠️ Technology Stack](#️-technology-stack)
+- [🏗️ System Architecture](#️-system-architecture)
+- [🚀 Getting Started](#-getting-started)
+- [📊 Model Details](#-model-details)
+- [📂 Project Structure](#-project-structure)
+- [🔮 Future Improvements](#-future-improvements)
+- [👨‍💻 Author](#-author)
+- [📜 License](#-license)
 
 ---
 
 ## ✨ Key Features
 
-*   **Dynamic AI Validation**: Replaces legacy fixed thresholds with a dynamic error limit calculated from the active AI model's Mean Absolute Error (MAE).
-*   **Multi-Model Engine**: Trains, evaluates, and compares **Linear Regression**, **Random Forest**, **Gradient Boosting**, and **Support Vector Regressor (SVR)**, automatically saving the best-performing model.
-*   **Tier-Based Risk Classification**: Automatically grades claims into qualitative tiers:
-    *   🟢 **Strong Valid** (0–5% deviation)
-    *   🟡 **Borderline** (5%–Dynamic AI Threshold) - Flagged for review
-    *   🔴 **Fraud** (> Dynamic AI Threshold)
-*   **Confidence Scoring**: Returns an AI Certainty/Confidence score based on prediction deviation.
-*   **Modern Interactive UI**: A clean, responsive frontend that dynamically visualizes the prediction results, tier indicators, and populates a verified marketplace.
-*   **FastAPI Backend**: A lightweight, lightning-fast Python API bridging the trained Scikit-Learn models and the web application interface.
+### 🤖 AI-Powered Validation
+- Dynamic validation using **Mean Absolute Error (MAE)**
+- Eliminates outdated fixed-threshold systems
+
+### 📊 Multi-Model Engine
+- Linear Regression  
+- Random Forest  
+- Gradient Boosting  
+- Support Vector Regressor (SVR)  
+✔ Automatically selects the **best-performing model**
+
+### 🚨 Smart Risk Classification
+- 🟢 **Strong Valid** → 0–5% deviation  
+- 🟡 **Borderline** → 5% to AI Threshold  
+- 🔴 **Fraud** → Above AI Threshold  
+
+### 🎯 Confidence Score
+- AI-generated **certainty score** based on prediction deviation
+
+### 💻 Modern UI
+- Interactive dashboard  
+- Real-time validation results  
+- Visual risk indicators  
+
+### ⚡ FastAPI Backend
+- High-performance API  
+- Seamless ML integration  
 
 ---
 
 ## 🛠️ Technology Stack
 
-*   **Machine Learning**: `scikit-learn`, `pandas`, `numpy`, `joblib`
-*   **Backend Interface**: `FastAPI`, `Uvicorn`
-*   **Frontend**: `HTML5`, `Vanilla CSS3`, `Vanilla JavaScript`
+### 🔹 Machine Learning
+- `scikit-learn`
+- `pandas`
+- `numpy`
+- `joblib`
+
+### 🔹 Backend
+- `FastAPI`
+- `Uvicorn`
+
+### 🔹 Frontend
+- `HTML5`
+- `CSS3`
+- `JavaScript`
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart LR
+    A[User Input Data] --> B[Frontend UI]
+    B --> C[FastAPI Backend]
+    C --> D[ML Model Prediction]
+    D --> E[Validation Logic]
+    E --> F[Risk Classification]
+    F --> G[Dashboard Output]
+```
 
 ---
 

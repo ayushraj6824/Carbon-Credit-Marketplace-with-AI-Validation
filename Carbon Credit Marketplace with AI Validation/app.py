@@ -19,25 +19,50 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Try loading the model and metrics
+# Try loading the model, anomaly models, and metrics
 MODEL_PATH = "best_model.pkl"
+ANOMALY_MODEL_IF_PATH = "anomaly_model_if.pkl"
+ANOMALY_MODEL_SVM_PATH = "anomaly_model_svm.pkl"
 METRICS_PATH = "metrics.json"
 
 try:
     model = joblib.load(MODEL_PATH)
-    print("✅ Model loaded successfully!")
+    print("✅ Regression Model loaded successfully!")
 except Exception as e:
     print(f"⚠️ Warning: Could not load model. Error: {e}")
     model = None
 
 try:
+    anomaly_model_if = joblib.load(ANOMALY_MODEL_IF_PATH)
+    print("✅ Isolation Forest Anomaly Model loaded!")
+except Exception as e:
+    print(f"⚠️ Warning: Could not load isolation forest anomaly model. Error: {e}")
+    anomaly_model_if = None
+
+try:
+    anomaly_model_svm = joblib.load(ANOMALY_MODEL_SVM_PATH)
+    print("✅ One-Class SVM Anomaly Model loaded!")
+except Exception as e:
+    print(f"⚠️ Warning: Could not load oc_svm anomaly model. Error: {e}")
+    anomaly_model_svm = None
+
+try:
     with open(METRICS_PATH, "r") as f:
         metrics_data = json.load(f)
         model_mae = metrics_data.get("mae", 5.0)
+        feature_importances = metrics_data.get("feature_importances", {})
     print(f"✅ Metrics loaded successfully! MAE: {model_mae:.4f}")
 except Exception as e:
     print(f"⚠️ Warning: Could not load metrics. Error: {e}")
     model_mae = 5.0 # fallback
+    feature_importances = {}
+
+def generate_explanation(feature_importances):
+    if feature_importances:
+        top_features = list(feature_importances.keys())[:2]
+        top_features_clean = [f.replace('_', ' ').replace('kWh', '').strip() for f in top_features]
+        return f"Prediction primarily driven by {top_features_clean[0]} and {top_features_clean[1]}."
+    return "Prediction based on provided operational metrics."
 
 # Input Data Schema
 class CompanyData(BaseModel):
@@ -126,6 +151,34 @@ def predict_emission(data: CompanyData):
         else:
             risk_level = "Fraud"
             status = "Fraud ❌"
+            
+        # 6. Anomaly Detection
+        iso_flag = False
+        svm_flag = False
+        iso_score = 0.0
+        
+        if anomaly_model_if:
+            iso_score = float(anomaly_model_if.decision_function(df)[0])
+            iso_pred = int(anomaly_model_if.predict(df)[0])
+            iso_flag = True if iso_pred == -1 else False
+
+        if anomaly_model_svm:
+            svm_pred = int(anomaly_model_svm.predict(df)[0])
+            svm_flag = True if svm_pred == -1 else False
+
+        anomaly_flag = iso_flag or svm_flag
+        
+        if iso_flag and svm_flag:
+            anomaly_details_text = "Flagged by Both"
+        elif iso_flag:
+            anomaly_details_text = "Flagged by Isolation Forest"
+        elif svm_flag:
+            anomaly_details_text = "Flagged by One-Class SVM"
+        else:
+            anomaly_details_text = "Normal Pattern"
+
+        # 7. Explanation
+        explanation = generate_explanation(feature_importances)
         
         return {
             "predicted_emission": round(pred_emission, 4),
@@ -134,6 +187,10 @@ def predict_emission(data: CompanyData):
             "difference_percentage": round(diff_percentage, 2),
             "confidence_score": round(confidence_score, 2),
             "risk_level": risk_level,
+            "anomaly_score": round(iso_score, 4),
+            "anomaly_flag": anomaly_flag,
+            "anomaly_details_text": anomaly_details_text,
+            "explanation": explanation,
             "dynamic_threshold": round(dynamic_threshold, 2)
         }
         

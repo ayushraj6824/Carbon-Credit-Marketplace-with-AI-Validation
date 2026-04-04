@@ -2,5 +2,6 @@
     "model_name": "Linear Regression",
     "r2": 0.881538257757848,
     "mae": 3.9844421852474663,
-    "rmse": 4.991665847614161
+    "rmse": 4.991665847614161,
+    "feature_importances": {}
 }
